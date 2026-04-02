@@ -1,0 +1,7 @@
+/build/
+/.cache/
+/.idea/
+/.vscode/.ropeproject/
+CMakeUserPresets.json
+CMakePresets.json
+cmake-build-*/

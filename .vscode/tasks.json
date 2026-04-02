@@ -1,0 +1,80 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "configure-debug",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/configure.sh",
+            "args": [
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "build-debug",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build.sh",
+            "args": [
+                "Debug"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "run-debug",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/run.sh",
+            "args": [
+                "${input:appName}",
+                "Debug"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "build-release",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/build.sh",
+            "args": [
+                "Release"
+            ],
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "run-release",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/run.sh",
+            "args": [
+                "${input:appName}",
+                "Release"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "new-app",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/new_app.sh",
+            "args": [
+                "${input:appName}"
+            ],
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "appName",
+            "type": "promptString",
+            "description": "Executable name, for example: hello",
+            "default": "hello"
+        }
+    ]
+}
